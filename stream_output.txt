@@ -1,0 +1,25 @@
+**Retrieval-Augmented Generation (RAG)** is an AI framework that enhances the capabilities of Large Language Models (LLMs) by grounding their responses in external, verifiable data sources.
+
+Instead of relying solely on the parametric knowledge (weights) learned during training, a RAG system **retrieves** relevant documents from a knowledge base and **augments** the user’s prompt with that context before sending it to the LLM for **generation**.
+
+---
+
+### 1. The Core Problem RAG Solves
+Standard LLMs have three major limitations:
+*   **Knowledge Cutoff:** They only know events/data up to their training date.
+*   **Hallucination:** They confidently generate plausible-sounding but factually incorrect answers.
+*   **No Private Data Access:** They cannot answer questions about your company’s internal PDFs, databases, or proprietary code unless that data was in their public training set.
+
+**RAG solves this by decoupling *knowledge storage* from *reasoning capability*.** The LLM handles the reasoning/language; the database handles the facts.
+
+---
+
+### 2. The RAG Pipeline: 3 Core Stages
+
+#### Stage 1: Indexing (Offline / Preparation)
+*Goal: Prepare your private data for efficient search.*
+
+1.  **Load:** Ingest data from sources (PDFs, SQL databases, Notion, Confluence, APIs, code repos).
+2.  **Split (Chunking):** Break large documents into smaller, semantically meaningful chunks (e.g., 512–1024 tokens). *Strategy matters: fixed-size, recursive, semantic, or markdown-aware splitting.*
+3.  **Embed:** Pass each chunk through an **Embedding Model** (e.g., `text-embedding-3-large`, `bge-large`, `all-MiniLM-L6-v2`) to convert text into high-dimensional vectors (lists of floats) representing semantic meaning.
+4.  **Store:** Save vectors + metadata (source, page #, author) in a **Vector
